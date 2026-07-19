@@ -1,0 +1,1333 @@
+/* ==========================================================================
+   SCROLLING TELEMETRY DESIGN SYSTEM
+   Color System: Deep Steel-Charcoal, Cobalt Blue, Matte Orange & Green
+   Typography: Playfair Display (Serif), Space Grotesk (Sans), JetBrains Mono (Mono)
+   ========================================================================== */
+
+:root {
+  /* Muted dark palette */
+  --bg-main: #07090d;
+  --bg-panel: #0d1117;
+  --bg-darker: #040508;
+  
+  /* Muted Accent Colors (not too bright) */
+  --accent-orange: #d96b43;      /* Matte Terracotta/Orange */
+  --accent-orange-dim: rgba(217, 107, 67, 0.12);
+  --accent-cobalt: #2e60c7;      /* Muted Cobalt Blue */
+  --accent-cobalt-dim: rgba(46, 96, 199, 0.15);
+  
+  /* Soft Status Indicators */
+  --status-green: #10b981;
+  --status-green-dim: rgba(16, 185, 129, 0.15);
+  --status-red: #d34e56;
+  --status-red-dim: rgba(211, 78, 86, 0.15);
+  --status-amber: #cca028;
+  --status-amber-dim: rgba(204, 160, 40, 0.15);
+  
+  /* Text and Boundaries */
+  --text-primary: #e2e8f0;       /* Off-white */
+  --text-secondary: #8e9db2;     /* Slate grey */
+  --text-muted: #526075;         /* Muted steel */
+  --border-color: #171d2b;       /* Dark steel dividers */
+  --border-light: #263047;
+  
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+/* ==========================================================================
+   1. GLOBAL SYSTEM SETUP
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  /* Grid pattern in background representing drawing blueprints */
+  background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Background canvas for binary matrix rain */
+#binary-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.15; /* Extremely subtle so it isn't distracting */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cobalt);
+}
+
+/* ==========================================================================
+   2. NAVBAR
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: rgba(4, 5, 8, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 100;
+  font-family: var(--font-sans);
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-orange);
+}
+
+.cta-btn {
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--accent-orange);
+  border: 1px solid var(--accent-orange-dim);
+  background-color: var(--accent-orange-dim);
+  padding: 6px 16px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.cta-btn:hover {
+  background-color: var(--accent-orange);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(217, 107, 67, 0.2);
+}
+
+/* ==========================================================================
+   3. SCROLL PAGE LAYOUT & SECTIONS
+   ========================================================================== */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px 140px 40px; /* space for header and bottom CLI dock */
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.section-divider {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+/* Hero elements */
+.hero-content {
+  max-width: 900px;
+  margin: 20px 0;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.hero-subtext {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 700px;
+}
+
+/* ==========================================================================
+   4. DETAILED PROJECT CARDS (SPLIT LAYOUT)
+   ========================================================================== */
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.work-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.work-card.single-layout {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.card-divider {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-orange);
+  font-weight: 600;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+}
+
+.card-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Metadata grid inside projects */
+.card-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 4px;
+}
+
+.meta-group {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.m-lbl {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.m-val {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag-row span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background-color: var(--bg-darker);
+  border: 1px solid var(--border-light);
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   5. SANDBOX / INTERACTIVE WIDGET FRAMES
+   ========================================================================== */
+.card-simulator {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grid helper pattern for viewports */
+.bg-grid-dark {
+  background-color: var(--bg-darker);
+  background-image: linear-gradient(rgba(28, 36, 54, 0.4) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(28, 36, 54, 0.4) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Camera scan HUD overlay */
+.sim-header-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  background-color: rgba(4, 5, 8, 0.85);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 3px;
+  z-index: 20;
+}
+
+.scan-overlay-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--status-green), transparent);
+  animation: scanning 4s linear infinite;
+  z-index: 10;
+  opacity: 0.6;
+}
+
+.alert-box {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--status-red-dim);
+  border: 1px solid var(--status-red);
+  color: var(--status-red);
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 10px;
+  z-index: 15;
+  letter-spacing: 0.5px;
+  animation: alert-flash 1.5s infinite;
+  display: none;
+}
+
+.sim-actions-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background-color: var(--bg-darker);
+  border-top: 1px solid var(--border-color);
+  z-index: 15;
+}
+
+.sim-btn {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  flex: 1;
+  transition: all 0.2s ease;
+}
+
+.sim-btn:hover {
+  background-color: var(--accent-cobalt-dim);
+  border-color: var(--accent-cobalt);
+}
+
+.sim-btn.alert-btn {
+  border-color: var(--status-amber);
+}
+.sim-btn.alert-btn:hover {
+  background-color: var(--status-amber-dim);
+}
+
+.sim-btn.danger-btn {
+  border-color: var(--status-red);
+}
+.sim-btn.danger-btn:hover {
+  background-color: var(--status-red-dim);
+}
+
+/* Code Insights editor styling */
+.code-editor-sim {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-darker);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.editor-header {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 12px;
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+#code-editor {
+  background: none;
+  border: none;
+  color: #34d399; /* Calm mint code text */
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 12px;
+  height: 140px;
+  resize: none;
+  outline: none;
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.score-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.score-badge span {
+  font-weight: bold;
+  color: var(--status-amber);
+  font-size: 14px;
+}
+
+.code-feedback-pane {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--bg-panel);
+  flex: 1;
+}
+
+.pane-title {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.feedback-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  line-height: 1.5;
+  height: 80px;
+  overflow-y: auto;
+}
+
+/* Gravitas HUD overlay elements */
+.gravitas-sim-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewport-box {
+  position: relative;
+  background-color: var(--bg-darker);
+  display: flex;
+  justify-content: center;
+}
+
+.hud-layer {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  background-color: rgba(4, 5, 8, 0.7);
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
+.hud-item span {
+  color: var(--status-green);
+  font-weight: bold;
+}
+
+.sim-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background-color: var(--bg-darker);
+  border-top: 1px solid var(--border-color);
+  padding: 12px;
+}
+
+.slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-box label {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.slider-box input[type="range"] {
+  accent-color: var(--accent-cobalt);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  height: 5px;
+  outline: none;
+}
+
+.slider-box button {
+  padding: 4px 8px;
+}
+
+/* IoT Layout design */
+.iot-sim-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  min-height: 250px;
+}
+
+.iot-graph-box {
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-darker);
+}
+
+.graph-hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 9px;
+  font-family: var(--font-mono);
+}
+
+.val-green {
+  color: var(--status-green);
+  font-weight: bold;
+}
+
+.iot-sub-readings {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px;
+  border-top: 1px solid var(--border-color);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.iot-sms-phone {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background-color: var(--bg-panel);
+}
+
+.phone-screen {
+  background-color: var(--bg-darker);
+  border: 2px solid var(--border-light);
+  border-radius: 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.phone-bar {
+  background-color: var(--border-color);
+  font-size: 8px;
+  text-align: center;
+  padding: 4px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.phone-sms-logs {
+  padding: 8px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  height: 120px;
+}
+
+.bubble {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 6px;
+  border-radius: 4px;
+  max-width: 90%;
+  align-self: flex-start;
+}
+
+.bubble.sms-system {
+  border-color: var(--accent-cobalt-dim);
+  color: var(--text-secondary);
+}
+
+.bubble.sms-alert {
+  background-color: var(--status-red-dim);
+  border-color: var(--status-red);
+  color: var(--status-red);
+  align-self: flex-end;
+}
+
+.phone-triggers {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   6. REDESIGNED INTERNSHIP LLM TRANSFORMER WIDGET
+   ========================================================================== */
+.transformer-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  background-color: var(--bg-darker);
+  flex: 1;
+}
+
+.trans-hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+}
+
+.trans-workspace-layout {
+  display: grid;
+  grid-template-columns: 1fr 120px 1.2fr;
+  gap: 16px;
+  flex: 1;
+  position: relative;
+}
+
+.trans-input-panel, .trans-output-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trans-lbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+#raw-doc-text {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 10px;
+  height: 180px;
+  resize: none;
+  outline: none;
+  border-radius: 4px;
+}
+
+.trans-json-out {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  color: #34d399; /* Green syntax highlighting */
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 10px;
+  height: 180px;
+  overflow-y: auto;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.trans-mid-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+}
+
+.rebuild-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--accent-orange-dim);
+  border: 1px solid var(--accent-orange);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+  text-align: center;
+}
+
+.rebuild-btn:hover {
+  background-color: var(--accent-orange);
+  box-shadow: 0 0 12px var(--accent-orange);
+}
+
+.trans-laser {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--status-red);
+  box-shadow: 0 0 8px var(--status-red);
+  display: none;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   7. SDE PLACEMENT PREP DSA WIDGET
+   ========================================================================== */
+.dsa-benchmark-frame {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 14px;
+  background-color: var(--bg-darker);
+  flex: 1;
+}
+
+.dsa-hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+}
+
+.dsa-layout-cols {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+}
+
+.dsa-visualizer-box, .dsa-metrics-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsa-lbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.array-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  border-radius: 4px;
+  min-height: 100px;
+  align-content: center;
+}
+
+.array-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-darker);
+  border: 1px solid var(--border-light);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-secondary);
+  transition: all 0.1s ease;
+}
+
+.array-cell.checking {
+  border-color: var(--status-red);
+  background-color: var(--status-red-dim);
+  color: var(--text-primary);
+  transform: scale(1.08);
+}
+
+.array-cell.found {
+  border-color: var(--status-green);
+  background-color: var(--status-green-dim);
+  color: var(--text-primary);
+}
+
+.array-cell.optimal {
+  border-color: var(--accent-orange);
+  background-color: var(--accent-orange-dim);
+  color: var(--text-primary);
+}
+
+.comparison-counters {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding: 2px 4px;
+}
+
+.dsa-metrics-box {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bar-chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.chart-bar-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 50px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.bar-track {
+  height: 14px;
+  background-color: var(--bg-darker);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.1, 0.8, 0.1, 1);
+}
+
+.bar-fill.bg-red {
+  background-color: var(--status-red);
+  box-shadow: 0 0 6px var(--status-red-dim);
+}
+
+.bar-fill.bg-green {
+  background-color: var(--status-green);
+  box-shadow: 0 0 6px var(--status-green-dim);
+}
+
+.bar-label {
+  color: var(--text-secondary);
+}
+
+.bar-time {
+  text-align: right;
+  color: var(--text-primary);
+}
+
+.dsa-conclusion {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin-top: auto;
+  min-height: 50px;
+}
+
+.dsa-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+.select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.select-wrapper select {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  padding: 4px 8px;
+  outline: none;
+  border-radius: 3px;
+}
+
+.dsa-controls-bar button {
+  width: 160px;
+}
+
+/* ==========================================================================
+   8. WHAT I REACH FOR (STACK GRID)
+   ========================================================================== */
+.stack-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.stack-cat-box {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.stack-cat-box h3 {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.stack-cat-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-cat-box li {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   9. COLLAPSIBLE CONTACT FOOTER SECTION (FLEX WRAP NO OVERLAP)
+   ========================================================================== */
+.collapsible-contact-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-toggle-bar {
+  background: none;
+  border: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+}
+
+.contact-toggle-bar .contact-title {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.contact-toggle-bar .contact-title span {
+  color: var(--accent-orange);
+}
+
+.contact-arrow-icon {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.contact-grid-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.contact-col {
+  flex: 1 1 240px; /* Grow, shrink, baseline width 240px prevents overlapping completely */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.c-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.c-link {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--accent-orange);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.c-link:hover {
+  opacity: 0.8;
+}
+
+.c-value {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   10. FOOTER STATUS
+   ========================================================================== */
+.footer-system {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-indicator {
+  width: 6px;
+  height: 6px;
+  background-color: var(--status-green);
+  border-radius: 50%;
+}
+
+.status-indicator.live {
+  animation: heartbeat-glow 1.8s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   11. FIXED CLI TERMINAL DOCK (Bottom Viewport)
+   ========================================================================== */
+.docked-terminal-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1000px;
+  background-color: var(--bg-darker);
+  border: 1px solid var(--border-light);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  z-index: 1000;
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Toggle bar head */
+.terminal-toggle-bar {
+  width: 100%;
+  background-color: #0b0f19;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border-radius: 6px 6px 0 0;
+  outline: none;
+}
+
+.terminal-toggle-bar:hover {
+  background-color: #121826;
+  color: var(--text-primary);
+}
+
+.toggle-icon {
+  font-size: 10px;
+}
+
+/* Terminal Content Body */
+.terminal-container {
+  height: 0px; /* Toggled height via JS */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: height 0.3s ease;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #c7d2fe;
+}
+
+.terminal-line {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+.terminal-prompt-line {
+  display: flex;
+  align-items: center;
+  background-color: rgba(4, 5, 8, 0.85);
+  border-top: 1px solid var(--border-color);
+  padding: 6px 12px;
+  gap: 6px;
+}
+
+.prompt-symbol {
+  color: var(--accent-orange);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+#cli-input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   12. ANIMATIONS & UTILITY SHADERS
+   ========================================================================== */
+.text-orange { color: var(--accent-orange); }
+.text-cyan { color: #22d3ee; }
+.text-green { color: var(--status-green); }
+.text-red { color: var(--status-red); }
+.text-amber { color: var(--status-amber); }
+.italic { font-style: italic; }
+.font-bold { font-weight: bold; }
+
+.animate-pulse {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.animate-glow {
+  box-shadow: 0 0 5px rgba(217, 107, 67, 0.2);
+}
+
+@keyframes scanning {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+@keyframes alert-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes heartbeat-glow {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ==========================================================================
+   13. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 20px;
+  }
+  .page-container {
+    padding: 80px 20px 100px 20px;
+    gap: 48px;
+  }
+  .hero-headline {
+    font-size: 38px;
+  }
+  .section-title {
+    font-size: 32px;
+  }
+  .work-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .iot-sim-layout {
+    grid-template-columns: 1fr;
+  }
+  .iot-graph-box {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .contact-toggle-bar .contact-title {
+    font-size: 26px;
+  }
+  .trans-workspace-layout {
+    grid-template-columns: 1fr;
+  }
+  .dsa-layout-cols {
+    grid-template-columns: 1fr;
+  }
+}

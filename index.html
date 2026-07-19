@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudharsshana R | Portfolio & System Console</title>
+  <meta name="description" content="Portfolio of Sudharsshana R, Computer Science Engineering Student. High-stimulation interactive physics simulations, YOLO computer vision scanning, n8n pipeline, and CLI terminal.">
+  <meta name="keywords" content="Sudharsshana R, Portfolio, SDE, Full Stack, AI, Computer Vision, Gravitas, IoT, n8n, Coimbatore">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <!-- SYSTEM BINARY CANVASES IN BACKGROUND -->
+  <canvas id="binary-canvas"></canvas>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="navbar">
+    <div class="nav-brand">SR/PORTFOLIO</div>
+    <nav class="nav-links">
+      <a href="#work-sec">WORK</a>
+      <a href="#about-sec">ABOUT</a>
+      <a href="#stack-sec">STACK</a>
+      <a href="#contact-sec">CONTACT</a>
+    </nav>
+    <a href="mailto:sudharssh2201@gmail.com" class="cta-btn">→ SAY HELLO</a>
+  </header>
+
+  <!-- MAIN SCROLL CONTAINER -->
+  <main class="page-container">
+
+    <!-- HERO SECTION (INDEX - 001) -->
+    <section class="section hero-section" id="about-sec">
+      <div class="section-meta">
+        <span class="meta-index">INDEX - 001</span>
+        <span class="meta-loc text-orange">SUDHARSSHANA R — COIMBATORE, IN</span>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-headline">
+          I build <span class="italic text-orange">research-shaped</span> software — where AI meets the browser, and the browser meets people.
+        </h1>
+        <p class="hero-subtext">
+          Third-year CSE student aiming for a Full Stack SDE role at a product company. Deep in placement prep, building interactive browser models, edge vision algorithms, and IoT pipelines.
+        </p>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SELECTED WORK SECTION (§ 002) -->
+    <section class="section work-section" id="work-sec">
+      <div class="section-meta">
+        <span class="meta-index">§ 002 — SELECTED WORK</span>
+      </div>
+      <h2 class="section-title">Things I've built</h2>
+
+      <div class="work-list">
+        
+        <!-- PROJECT 01: AEGIS-Vision -->
+        <article class="work-card">
+          <div class="card-details">
+            <span class="card-num">01</span>
+            <h3 class="card-title">AEGIS-Vision</h3>
+            <span class="card-subtitle">EDGE AI · WORKPLACE SAFETY</span>
+            <p class="card-desc">
+              Local-first edge AI system for workplace safety detection. Runs entirely on-device — no cloud round-trip — for low-latency hazard recognition.
+            </p>
+            <div class="card-meta-grid">
+              <div class="meta-group">
+                <span class="m-lbl">STACK</span>
+                <div class="tag-row">
+                  <span>YOLOv11</span>
+                  <span>Edge Inference</span>
+                  <span>Computer Vision</span>
+                </div>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">STATUS</span>
+                <span class="m-val text-orange font-bold">DEPLOYED</span>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">ROLE</span>
+                <span class="m-val">Model, on-device pipeline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Widget -->
+          <div class="card-simulator bg-grid-dark">
+            <div class="sim-header-overlay">
+              <span class="lbl-cam">CAM_04 // SCANNING</span>
+              <span class="lbl-status text-green" id="sys-aegis-status">Inference Active (4.2ms)</span>
+            </div>
+            <div class="scan-overlay-bar"></div>
+            <canvas id="aegis-canvas" width="500" height="340"></canvas>
+            <div class="alert-box" id="aegis-alert-box">⚠️ ANOMALY: SAFETY VEST MISSING</div>
+            <div class="sim-actions-bar">
+              <button class="sim-btn" id="btn-aegis-toggle">STOP RADAR</button>
+              <button class="sim-btn alert-btn" id="btn-aegis-scenario">SWAP SCENARIO</button>
+            </div>
+          </div>
+        </article>
+
+        <hr class="card-divider">
+
+        <!-- PROJECT 02: Code Insights -->
+        <article class="work-card">
+          <div class="card-details">
+            <span class="card-num">02</span>
+            <h3 class="card-title">Code Insights</h3>
+            <span class="card-subtitle">AI CODE QUALITY ANALYZER</span>
+            <p class="card-desc">
+              An LLM-backed pipeline that reviews submitted code and surfaces actionable quality feedback — not a linter, a reviewer.
+            </p>
+            <div class="card-meta-grid">
+              <div class="meta-group">
+                <span class="m-lbl">STACK</span>
+                <div class="tag-row">
+                  <span>FastAPI</span>
+                  <span>MongoDB</span>
+                  <span>React/Vite</span>
+                  <span>Groq</span>
+                </div>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">STATUS</span>
+                <span class="m-val text-orange font-bold">DEPLOYED</span>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">ROLE</span>
+                <span class="m-val">Full stack, LLM pipeline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Widget -->
+          <div class="card-simulator">
+            <div class="code-editor-sim">
+              <div class="editor-header">
+                <span>review_workspace.py</span>
+                <span class="editor-status text-green">Compiler ready</span>
+              </div>
+              <textarea id="code-editor" spellcheck="false"># AST parser testing script
+def check_records(data):
+    results = []
+    for d in data:
+        # Search block
+        for item in d.get('items', []):
+            if item in results:
+                continue
+            results.append(item)
+    return results</textarea>
+              <div class="editor-actions">
+                <button class="sim-btn" id="btn-code-scan">RUN ANALYZER PIPELINE</button>
+                <div class="score-badge">SCORE: <span id="code-score">62</span>/100</div>
+              </div>
+            </div>
+            <div class="code-feedback-pane">
+              <span class="pane-title">LLM COGNITIVE FEEDBACK</span>
+              <pre class="feedback-text" id="code-feedback-out">Click "RUN ANALYZER PIPELINE" above to stream LLM pipeline audit logs...</pre>
+            </div>
+          </div>
+        </article>
+
+        <hr class="card-divider">
+
+        <!-- PROJECT 03: Gravitas Engine -->
+        <article class="work-card">
+          <div class="card-details">
+            <span class="card-num">03</span>
+            <h3 class="card-title">Gravitas Engine</h3>
+            <span class="card-subtitle">REAL-TIME PHYSICS SIMULATION</span>
+            <p class="card-desc">
+              Browser-based simulation rendering a 50,000-particle black hole accretion disk in real time — a study in what a laptop GPU can still surprise you with.
+            </p>
+            <div class="card-meta-grid">
+              <div class="meta-group">
+                <span class="m-lbl">STACK</span>
+                <div class="tag-row">
+                  <span>Canvas/WebGL</span>
+                  <span>Particle Systems</span>
+                  <span>Physics</span>
+                </div>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">STATUS</span>
+                <span class="m-val text-orange font-bold">SHIPPED</span>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">ROLE</span>
+                <span class="m-val">Renderer, physics</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Widget -->
+          <div class="card-simulator">
+            <div class="gravitas-sim-frame">
+              <div class="viewport-box">
+                <canvas id="gravitas-canvas" width="500" height="300"></canvas>
+                <div class="hud-layer">
+                  <div class="hud-item">FPS: <span id="grav-fps">60</span></div>
+                  <div class="hud-item">PARTICLES: <span id="grav-particles">15k</span></div>
+                  <div class="hud-item">MASS: <span id="grav-mass">1.5M</span></div>
+                </div>
+              </div>
+              <div class="sim-sliders-grid">
+                <div class="slider-box">
+                  <label for="slide-particles">COUNT</label>
+                  <input type="range" id="slide-particles" min="1000" max="25000" step="1000" value="15000">
+                </div>
+                <div class="slider-box">
+                  <label for="slide-mass">GRAVITY</label>
+                  <input type="range" id="slide-mass" min="0.5" max="3.0" step="0.1" value="1.5">
+                </div>
+                <div class="slider-box">
+                  <label for="slide-speed">SPIN</label>
+                  <input type="range" id="slide-speed" min="0.2" max="2.5" step="0.1" value="1.0">
+                </div>
+                <div class="slider-box">
+                  <button class="sim-btn" id="btn-grav-reset">RESET</button>
+                  <button class="sim-btn alert-btn" id="btn-grav-repel">REPEL</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <hr class="card-divider">
+
+        <!-- PROJECT 04: LT Distribution Line Monitoring -->
+        <article class="work-card">
+          <div class="card-details">
+            <span class="card-num">04</span>
+            <h3 class="card-title">LT Distribution Line Monitoring</h3>
+            <span class="card-subtitle">END-TO-END IOT Pipeline</span>
+            <p class="card-desc">
+              Sensor data flows from low-tension power lines in the field to a live dashboard, with automated SMS alerting the moment anomalies show up.
+            </p>
+            <div class="card-meta-grid">
+              <div class="meta-group">
+                <span class="m-lbl">STACK</span>
+                <div class="tag-row">
+                  <span>ESP32</span>
+                  <span>MQTT</span>
+                  <span>Node.js</span>
+                  <span>MongoDB Atlas</span>
+                  <span>React</span>
+                  <span>Twilio</span>
+                </div>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">STATUS</span>
+                <span class="m-val text-orange font-bold">BUILT</span>
+              </div>
+              <div class="meta-group">
+                <span class="m-lbl">ROLE</span>
+                <span class="m-val">Hardware, full stack pipeline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Widget -->
+          <div class="card-simulator bg-grid-dark">
+            <div class="iot-sim-layout">
+              <div class="iot-graph-box">
+                <div class="graph-hud">
+                  <span>RMS VOLTAGE (V)</span>
+                  <span class="val-green" id="iot-volt-read">230.1 V</span>
+                </div>
+                <canvas id="iot-chart-canvas" width="300" height="150"></canvas>
+                <div class="iot-sub-readings">
+                  <div>AMP: <span id="iot-amp-read">14.6A</span></div>
+                  <div>TEMP: <span id="iot-temp-read">42.2C</span></div>
+                </div>
+              </div>
+              <div class="iot-sms-phone">
+                <div class="phone-screen">
+                  <div class="phone-bar">📟 TELEMETRY TWILIO ALERT</div>
+                  <div class="phone-sms-logs" id="sms-feed">
+                    <div class="bubble sms-system">[System] MQTT Client active. Monitoring Low Tension phase...</div>
+                  </div>
+                </div>
+                <div class="phone-triggers">
+                  <button class="sim-btn alert-btn" id="btn-iot-spike">SPIKE TEMP</button>
+                  <button class="sim-btn danger-btn" id="btn-iot-drop">LINE GROUND FAULT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- PROFESSIONAL EXPERIENCE SECTION (§ 003) -->
+    <section class="section experience-section">
+      <div class="section-meta">
+        <span class="meta-index">§ 003 — PROFESSIONAL EXPERIENCE</span>
+      </div>
+      <h2 class="section-title">Work Records</h2>
+
+      <div class="work-card single-layout">
+        <div class="card-details">
+          <h3 class="card-title">Software Engineering Intern</h3>
+          <span class="card-subtitle">SNS iNNovation Hub | Feb 2026 – Apr 2026</span>
+          <p class="card-desc">
+            Contributed to full-stack backend development and API automations. Structured cloud communication endpoints, customized flow route configurations, and linked automated spreadsheet feeds under Git review flows and Scrum sprint guidelines.
+          </p>
+          <div class="card-meta-grid" style="margin-top: 8px;">
+            <div class="meta-group">
+              <span class="m-lbl">SKILLS & TECH INSTALLED</span>
+              <div class="tag-row">
+                <span>FastAPI</span>
+                <span>Node.js</span>
+                <span>n8n Workflows</span>
+                <span>Microsoft Graph API</span>
+                <span>Git Code Reviews</span>
+                <span>Agile Scrum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW RE-DESIGNED INTERNSHIP WIDGET: LLM JSON TRANSFORMER -->
+        <div class="card-simulator bg-grid-dark">
+          <div class="transformer-wrapper">
+            <div class="trans-hud">
+              <span>UNSTRUCTURED DOCUMENT API TRANSFORMER (NDA PROTECTED)</span>
+              <span class="text-green" id="trans-status">Compiler Idle</span>
+            </div>
+            
+            <div class="trans-workspace-layout">
+              <div class="trans-input-panel">
+                <span class="trans-lbl">RAW INGEST FILE</span>
+                <textarea id="raw-doc-text" readonly>INVOICE_ID: #8892A
+DATETIME: 2026-07-18 15:32:00
+CLIENT_ENTITY: ACME ROBOTICS CO.
+LOCATION_FIELD: Tamil Nadu, IN
+ORDER_VALUE: $14,250.00
+REMARKS: INGEST WORKFLOW ROUTE SECURE</textarea>
+              </div>
+              <div class="trans-mid-control">
+                <button class="rebuild-btn" id="btn-run-transform">⚡ TRANSFORM DATA</button>
+                <div class="trans-laser" id="trans-laser-bar"></div>
+              </div>
+              <div class="trans-output-panel">
+                <span class="trans-lbl">LLM STRUCTURAL JSON SCHEMAS</span>
+                <pre class="trans-json-out" id="trans-json-box">{
+  "status": "awaiting_payload"
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- NEW SECTION: SDE PLACEMENT PREP DSA COMPLEXITY SIMULATOR (§ 004) -->
+    <section class="section placement-section">
+      <div class="section-meta">
+        <span class="meta-index">§ 004 — PLACEMENT PREPARATION</span>
+      </div>
+      <h2 class="section-title">Interview Sandboxes</h2>
+
+      <div class="work-card single-layout">
+        <div class="card-details">
+          <h3 class="card-title">Algorithmic Complexity Benchmark</h3>
+          <span class="card-subtitle">PLACEMENT PREPARATION & DSA OPTIMIZATIONS</span>
+          <p class="card-desc">
+            Linear indexing vs quadratic nested search simulator. Benchmark algorithmic approaches (e.g. Brute Force vs Hash-Map indices) in real-time to analyze SDE runtime limits.
+          </p>
+          <div class="card-meta-grid">
+            <div class="meta-group">
+              <span class="m-lbl">BENCHMARK PARAMETERS</span>
+              <div class="tag-row">
+                <span>Big-O Bounds</span>
+                <span>Space-Time Tradeoffs</span>
+                <span>Hash Map Indexing</span>
+                <span>SDE Screening prep</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DSA Benchmark Simulator Widget -->
+        <div class="card-simulator bg-grid-dark">
+          <div class="dsa-benchmark-frame">
+            <div class="dsa-hud">
+              <span>DSA ENGINE // OPTIMIZER COMPARISON</span>
+              <span>INPUT ARRAY SIZE: <strong>N = 500</strong></span>
+            </div>
+
+            <div class="dsa-layout-cols">
+              
+              <!-- Left: Array Grid search visualization -->
+              <div class="dsa-visualizer-box">
+                <span class="dsa-lbl">ARRAY CELL COMPARISON MAP</span>
+                <div class="array-grid" id="dsa-array-grid">
+                  <!-- cells rendered dynamically by JS -->
+                </div>
+                <div class="comparison-counters">
+                  <div>LOOPS COMPUTED: <span class="text-orange" id="dsa-loops">0</span></div>
+                  <div>OPTIMAL JUMPS: <span class="text-green" id="dsa-jumps">0</span></div>
+                </div>
+              </div>
+
+              <!-- Right: Runtime benchmark chart -->
+              <div class="dsa-metrics-box">
+                <span class="dsa-lbl">RUNTIME PROFILE COMPARISON</span>
+                
+                <div class="bar-chart-container">
+                  <div class="chart-bar-row">
+                    <span class="bar-label">O(N²) Brute</span>
+                    <div class="bar-track"><div class="bar-fill bg-red" id="bar-brute" style="width: 0%"></div></div>
+                    <span class="bar-time" id="time-brute">0.0 ms</span>
+                  </div>
+                  
+                  <div class="chart-bar-row">
+                    <span class="bar-label">O(N) Optimal</span>
+                    <div class="bar-track"><div class="bar-fill bg-green" id="bar-opt" style="width: 0%"></div></div>
+                    <span class="bar-time" id="time-opt">0.0 ms</span>
+                  </div>
+                </div>
+
+                <div class="dsa-conclusion" id="dsa-conclusion-box">
+                  Select a classic screening problem and execute the benchmark optimization.
+                </div>
+              </div>
+
+            </div>
+
+            <div class="dsa-controls-bar">
+              <div class="select-wrapper">
+                <label for="select-dsa-prob">PROBLEM: </label>
+                <select id="select-dsa-prob">
+                  <option value="twosum">Two Sum (Target Array Search)</option>
+                  <option value="duplicates">Contains Duplicates (Lookup Check)</option>
+                </select>
+              </div>
+              <button class="rebuild-btn" id="btn-run-dsa">⚡ RUN BENCHMARK</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- TECHNICAL STACK SECTION (§ 005) -->
+    <section class="section stack-section" id="stack-sec">
+      <div class="section-meta">
+        <span class="meta-index">§ 005 — TECHNICAL ARCHITECTURE</span>
+      </div>
+      <h2 class="section-title">What I reach for</h2>
+
+      <div class="stack-layout-grid">
+        
+        <div class="stack-cat-box">
+          <h3>PROGRAMMING</h3>
+          <ul>
+            <li>Java</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+
+        <div class="stack-cat-box">
+          <h3>FRONTEND</h3>
+          <ul>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Tailwind</li>
+            <li>Vite</li>
+          </ul>
+        </div>
+
+        <div class="stack-cat-box">
+          <h3>BACKEND</h3>
+          <ul>
+            <li>FastAPI</li>
+            <li>Node.js</li>
+            <li>Express</li>
+          </ul>
+        </div>
+
+        <div class="stack-cat-box">
+          <h3>DATABASE</h3>
+          <ul>
+            <li>MongoDB</li>
+            <li>MongoDB Atlas</li>
+            <li>SQL</li>
+            <li>SQLAlchemy</li>
+          </ul>
+        </div>
+
+        <div class="stack-cat-box">
+          <h3>AI / ML</h3>
+          <ul>
+            <li>PyTorch</li>
+            <li>YOLOv11</li>
+            <li>LLM Pipelines</li>
+            <li>Groq</li>
+            <li>n8n</li>
+          </ul>
+        </div>
+
+        <div class="stack-cat-box">
+          <h3>IOT / CLOUD</h3>
+          <ul>
+            <li>ESP32</li>
+            <li>MQTT</li>
+            <li>Azure AD</li>
+            <li>MS Graph</li>
+            <li>Twilio</li>
+          </ul>
+        </div>
+
+        <div class="stack-cat-box">
+          <h3>TOOLS</h3>
+          <ul>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>VS Code</li>
+            <li>IntelliJ</li>
+            <li>Figma</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-divider" id="contact-sec">
+
+    <!-- COLLAPSIBLE CONTACT FOOTER SECTION (§ 006) -->
+    <section class="section contact-section">
+      <div class="section-meta">
+        <span class="meta-index">§ 006 — COLOPHON</span>
+      </div>
+      
+      <div class="collapsible-contact-card">
+        <button class="contact-toggle-bar" id="btn-toggle-contact">
+          <h2 class="section-title contact-title">Let's build something worth writing about.</h2>
+          <span class="contact-arrow-icon" id="contact-arrow">[-]</span>
+        </button>
+        
+        <div class="contact-grid-body" id="contact-details-grid">
+          <div class="contact-col">
+            <span class="c-label">EMAIL</span>
+            <a href="mailto:sudharssh2201@gmail.com" class="c-link">sudharssh2201@gmail.com ↗</a>
+          </div>
+          <div class="contact-col">
+            <span class="c-label">PHONE</span>
+            <a href="tel:+918072029577" class="c-link">+91 80720 29577 ↗</a>
+          </div>
+          <div class="contact-col">
+            <span class="c-label">LOCATION</span>
+            <span class="c-value">Coimbatore, Tamil Nadu</span>
+          </div>
+          <div class="contact-col">
+            <span class="c-label">LINKEDIN</span>
+            <a href="https://www.linkedin.com/in/sudharsshana-r/" target="_blank" class="c-link">in/sudharsshana-r ↗</a>
+          </div>
+          <div class="contact-col">
+            <span class="c-label">GITHUB</span>
+            <a href="https://github.com/Sudharsh22" target="_blank" class="c-link">Sudharsh22 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CONTROLS & SYSTEM META -->
+    <footer class="footer-system">
+      <div class="footer-left">
+        <span class="status-indicator live"></span>
+        <span>SR-OS ONLINE // COIMBATORE, TN</span>
+      </div>
+      <div class="footer-center">
+        <span>Active SDE candidate. Set in Instrument Serif & Inter. Hand-built with care.</span>
+      </div>
+      <div class="footer-right">
+        <span>MEM: 5.2MB // CPU: 12%</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- COLLAPSIBLE BOTTOM CLI TERMINAL DOCK -->
+  <div class="docked-terminal-wrapper" id="dock-terminal">
+    <button class="terminal-toggle-bar" id="btn-toggle-dock">
+      <span class="terminal-title">⌨️ ROOT@SUDHARSSHANA-R:~/PORTFOLIO_CONSOLES (CLICK TO TOGGLE CLI)</span>
+      <span class="toggle-icon" id="dock-arrow">▲</span>
+    </button>
+    <div class="terminal-container" id="dock-body-wrap">
+      <div class="terminal-body" id="cli-body">
+        <div class="terminal-line text-cyan">SYSTEM CLI INITIALIZED ... WELCOME RECRUITER</div>
+        <div class="terminal-line">Type <span class="text-green">help</span> to view active system diagnostics commands.</div>
+        <div class="terminal-line">&nbsp;</div>
+      </div>
+      <div class="terminal-prompt-line">
+        <span class="prompt-symbol">sys-user:~$</span>
+        <input type="text" id="cli-input" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
